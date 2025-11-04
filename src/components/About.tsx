@@ -19,25 +19,31 @@ const About = () => {
             </p>
 
             <div className="grid md:grid-cols-3 gap-6 my-12">
-              <div className="bg-card p-6 rounded-lg shadow-card hover:shadow-soft transition-shadow animate-scale-in">
-                <Briefcase className="w-8 h-8 text-primary mb-4" />
-                <h3 className="font-semibold text-foreground mb-2">Experience</h3>
+              <div className="bg-card p-6 rounded-lg shadow-card hover:shadow-glow transition-all duration-300 animate-scale-in hover:scale-105 hover:-translate-y-2 group">
+                <div className="p-3 bg-gradient-primary rounded-lg w-fit mb-4 group-hover:animate-bounce-subtle">
+                  <Briefcase className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Experience</h3>
                 <p className="text-sm text-muted-foreground">
                   2.5+ years of professional experience in frontend development and UI design
                 </p>
               </div>
 
-              <div className="bg-card p-6 rounded-lg shadow-card hover:shadow-soft transition-shadow animate-scale-in" style={{ animationDelay: "0.1s" }}>
-                <GraduationCap className="w-8 h-8 text-primary mb-4" />
-                <h3 className="font-semibold text-foreground mb-2">Learning</h3>
+              <div className="bg-card p-6 rounded-lg shadow-card hover:shadow-glow transition-all duration-300 animate-scale-in hover:scale-105 hover:-translate-y-2 group" style={{ animationDelay: "0.1s" }}>
+                <div className="p-3 bg-gradient-primary rounded-lg w-fit mb-4 group-hover:animate-bounce-subtle">
+                  <GraduationCap className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Learning</h3>
                 <p className="text-sm text-muted-foreground">
                   Continuously expanding knowledge through certifications and projects
                 </p>
               </div>
 
-              <div className="bg-card p-6 rounded-lg shadow-card hover:shadow-soft transition-shadow animate-scale-in" style={{ animationDelay: "0.2s" }}>
-                <Heart className="w-8 h-8 text-primary mb-4" />
-                <h3 className="font-semibold text-foreground mb-2">Passion</h3>
+              <div className="bg-card p-6 rounded-lg shadow-card hover:shadow-glow transition-all duration-300 animate-scale-in hover:scale-105 hover:-translate-y-2 group" style={{ animationDelay: "0.2s" }}>
+                <div className="p-3 bg-gradient-primary rounded-lg w-fit mb-4 group-hover:animate-bounce-subtle">
+                  <Heart className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Passion</h3>
                 <p className="text-sm text-muted-foreground">
                   Dedicated to crafting elegant solutions and beautiful user interfaces
                 </p>

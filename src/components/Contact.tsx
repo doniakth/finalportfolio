@@ -58,12 +58,12 @@ const Contact = () => {
               </p>
 
               <div className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <Mail className="w-5 h-5 text-primary" />
+                <div className="flex items-start gap-4 group animate-fade-in-left" style={{ animationDelay: "0.2s" }}>
+                  <div className="p-2 bg-gradient-primary rounded-lg shadow-soft group-hover:animate-bounce-subtle">
+                    <Mail className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-medium text-foreground">Email</p>
+                    <p className="font-medium text-foreground group-hover:text-primary transition-colors">Email</p>
                     <a
                       href="mailto:donia.thakur@example.com"
                       className="text-muted-foreground hover:text-primary transition-colors"
@@ -73,12 +73,12 @@ const Contact = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <MapPin className="w-5 h-5 text-primary" />
+                <div className="flex items-start gap-4 group animate-fade-in-left" style={{ animationDelay: "0.3s" }}>
+                  <div className="p-2 bg-gradient-accent rounded-lg shadow-soft group-hover:animate-bounce-subtle">
+                    <MapPin className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-medium text-foreground">Location</p>
+                    <p className="font-medium text-foreground group-hover:text-primary transition-colors">Location</p>
                     <p className="text-muted-foreground">Available for remote work</p>
                   </div>
                 </div>
@@ -125,10 +125,10 @@ const Contact = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+                className="w-full bg-gradient-primary hover:shadow-glow text-white transition-all duration-300 hover:scale-105"
               >
                 {isSubmitting ? (
-                  "Sending..."
+                  <span className="animate-pulse">Sending...</span>
                 ) : (
                   <>
                     <Send className="w-4 h-4 mr-2" />

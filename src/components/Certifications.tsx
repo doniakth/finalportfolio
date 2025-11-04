@@ -56,20 +56,20 @@ const Certifications = () => {
                 href={cert.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-card p-6 rounded-lg shadow-card hover:shadow-soft transition-all animate-fade-in"
+                className="group bg-card p-6 rounded-lg shadow-card hover:shadow-glow transition-all duration-300 animate-fade-in hover:scale-105 hover:-translate-y-1"
                 style={{ animationDelay: `${idx * 0.05}s` }}
               >
                 <div className="flex items-start justify-between mb-4">
-                  <div className="p-2 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
-                    <Award className="w-5 h-5 text-primary" />
+                  <div className="p-2 bg-gradient-primary rounded-lg group-hover:animate-bounce-subtle shadow-soft">
+                    <Award className="w-5 h-5 text-white" />
                   </div>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                  <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-all duration-300 group-hover:scale-125" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">
                   {cert.title}
                 </h3>
                 <p className="text-sm text-muted-foreground mb-1">{cert.issuer}</p>
-                <p className="text-xs text-muted-foreground">{cert.date}</p>
+                <p className="text-xs text-accent font-medium">{cert.date}</p>
               </a>
             ))}
           </div>

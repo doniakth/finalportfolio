@@ -51,12 +51,12 @@ const Projects = () => {
             {projects.map((project, idx) => (
               <Card
                 key={project.title}
-                className="group hover:shadow-card transition-all duration-300 animate-fade-in border-border"
+                className="group hover:shadow-glow transition-all duration-500 animate-fade-in border-border hover:border-primary/50 hover:scale-105 hover:-translate-y-2"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 <CardHeader>
-                  <div className="text-6xl mb-4">{project.image}</div>
-                  <CardTitle className="text-2xl font-display group-hover:text-primary transition-colors">
+                  <div className="text-6xl mb-4 group-hover:animate-bounce-subtle transition-all">{project.image}</div>
+                  <CardTitle className="text-2xl font-display group-hover:text-primary transition-colors duration-300">
                     {project.title}
                   </CardTitle>
                   <CardDescription className="text-base">
@@ -65,10 +65,11 @@ const Projects = () => {
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
+                    {project.technologies.map((tech, techIdx) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full"
+                        className="px-3 py-1 bg-gradient-primary text-white text-sm rounded-full shadow-soft hover:shadow-glow transition-all duration-300 hover:scale-110 animate-fade-in"
+                        style={{ animationDelay: `${(idx * 0.1) + (techIdx * 0.05)}s` }}
                       >
                         {tech}
                       </span>
@@ -79,7 +80,7 @@ const Projects = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="border-primary/30 hover:bg-primary/5"
+                    className="border-primary/30 hover:bg-gradient-primary hover:text-white hover:border-transparent transition-all duration-300"
                     asChild
                   >
                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
@@ -90,7 +91,7 @@ const Projects = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="border-primary/30 hover:bg-primary/5"
+                    className="border-primary/30 hover:bg-gradient-accent hover:text-white hover:border-transparent transition-all duration-300"
                     asChild
                   >
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">

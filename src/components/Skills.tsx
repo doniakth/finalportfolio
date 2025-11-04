@@ -60,39 +60,60 @@ const Skills = () => {
               return (
               <div
                 key={category.title}
-                className="bg-card p-8 rounded-xl shadow-card hover:shadow-glow transition-all duration-300 animate-fade-in hover:scale-105 group"
+                className="relative bg-card/50 backdrop-blur-sm p-8 rounded-2xl border-2 border-primary/20 hover:border-primary/50 transition-all duration-500 animate-fade-in group overflow-hidden"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-gradient-primary rounded-lg group-hover:animate-scale-bounce shadow-soft">
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-xl text-foreground group-hover:text-primary transition-colors">
-                    {category.title}
-                  </h3>
-                </div>
+                {/* Animated gradient background on hover */}
+                <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
+                
+                {/* Glowing corner accent */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-primary opacity-10 blur-3xl group-hover:opacity-20 transition-opacity duration-500 rounded-full -translate-y-1/2 translate-x-1/2"></div>
 
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIdx) => (
-                    <div key={skill.name} className="animate-fade-in-left" style={{ animationDelay: `${(idx * 0.1) + (skillIdx * 0.05)}s` }}>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-sm font-medium text-foreground">
-                          {skill.name}
-                        </span>
-                        <span className="text-sm text-primary font-semibold">
-                          {skill.level}%
-                        </span>
-                      </div>
-                      <div className="h-2.5 bg-muted rounded-full overflow-hidden relative">
-                        <div
-                          className="h-full bg-gradient-primary rounded-full transition-all duration-1000 ease-out relative overflow-hidden"
-                          style={{ width: `${skill.level}%` }}
-                        >
-                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
-                        </div>
+                <div className="relative z-10">
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className="relative">
+                      <div className="absolute inset-0 bg-gradient-primary rounded-xl blur-lg opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                      <div className="relative p-4 bg-gradient-primary rounded-xl group-hover:scale-110 transition-transform duration-300">
+                        <Icon className="w-7 h-7 text-white" />
                       </div>
                     </div>
-                  ))}
+                    <h3 className="font-semibold text-2xl text-foreground group-hover:text-primary transition-colors duration-300">
+                      {category.title}
+                    </h3>
+                  </div>
+
+                  <div className="space-y-5">
+                    {category.skills.map((skill, skillIdx) => (
+                      <div 
+                        key={skill.name} 
+                        className="animate-fade-in-left group/skill" 
+                        style={{ animationDelay: `${(idx * 0.1) + (skillIdx * 0.05)}s` }}
+                      >
+                        <div className="flex justify-between mb-2.5">
+                          <span className="text-sm font-semibold text-foreground group-hover/skill:text-primary transition-colors">
+                            {skill.name}
+                          </span>
+                          <span className="text-sm text-primary font-bold bg-primary/10 px-2.5 py-1 rounded-full">
+                            {skill.level}%
+                          </span>
+                        </div>
+                        <div className="relative h-3 bg-muted/50 rounded-full overflow-hidden backdrop-blur-sm border border-primary/10">
+                          <div
+                            className="h-full bg-gradient-primary rounded-full transition-all duration-1000 ease-out relative overflow-hidden shadow-glow"
+                            style={{ width: `${skill.level}%` }}
+                          >
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+                          </div>
+                          {/* Animated glow effect */}
+                          <div 
+                            className="absolute top-0 left-0 h-full bg-gradient-to-r from-primary/30 to-accent/30 blur-sm animate-pulse"
+                            style={{ width: `${skill.level}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
               );

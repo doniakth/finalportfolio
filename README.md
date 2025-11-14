@@ -62,7 +62,21 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/e14d8099-5302-4a21-8f0b-c4c459cc9b33) and click on Share -> Publish.
+This project is automatically deployed to Vercel via CI/CD pipeline.
+
+**Live URLs:**
+- Production: https://donia-thakur.vercel.app
+- Vercel Dashboard: https://vercel.com/donias-projects-6cb6f5cc/donia-blooms-portfolio
+
+**Automatic Deployments:**
+- ✅ Pushing to `main` branch automatically triggers a production deployment
+- ✅ Pull requests automatically get preview deployments
+- ✅ No manual deployment needed - just push your changes to GitHub!
+
+**Manual Deployment (if needed):**
+```sh
+npx vercel --prod
+```
 
 ## Can I connect a custom domain to my Lovable project?
 

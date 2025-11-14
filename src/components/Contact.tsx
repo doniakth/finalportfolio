@@ -65,10 +65,10 @@ const Contact = () => {
                   <div>
                     <p className="font-medium text-foreground group-hover:text-primary transition-colors">Email</p>
                     <a
-                      href="mailto:donia.thakur@example.com"
+                      href="mailto:doniakth1999@gmail.com"
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
-                      donia.thakur@example.com
+                      doniakth1999@gmail.com
                     </a>
                   </div>
                 </div>
